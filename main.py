@@ -1,14 +1,14 @@
 import os
 from time import sleep
 """
-Proyeto 1 : CRUD de Empresas
-Nombre: Diego Tello
+PROYECTO 1 : CRUD DE EMPRESAS
+NOMBRE : DIEGO TELLO
 """
 
-dic_alumnos = {
+dic_empresas = {
     '100':{
-        'razon social':'Juan Perez',
-        'direccion' : 'juanperez@gmail.com'
+        'razon_social':'TECSUP',
+        'direccion' : 'CALLE PERU 123'
     }
 }
 
@@ -16,13 +16,13 @@ ANCHO = 50
 
 while(True):
     os.system("clear")
-    print(" " * 10 + "GESTIÓN DE ALUMNOS")
+    print(" " * 10 + "GESTIÓN DE EMPRESAS")
     print("="*ANCHO)
     print("""
-         [1] REGISTRAR ALUMNO
-         [2] MOSTRAR ALUMNOS
-         [3] ACTUALIZAR ALUMNO
-         [4] ELIMINAR ALUMNO
+         [1] REGISTRAR EMPRESA
+         [2] MOSTRAR EMPRESAS
+         [3] ACTUALIZAR EMPRESA
+         [4] ELIMINAR EMPRESA
          [5] SALIR
           """)
     print("=" * ANCHO)
@@ -30,60 +30,66 @@ while(True):
     os.system("clear")
     if opcion == 1:
         print("=" * ANCHO)
-        print(" " * 10 + "REGISTRAR ALUMNO")
+        print(" " * 10 + "REGISTRAR EMPRESA")
         print("=" * ANCHO)
-        
-        dni = input("Ingrese DNI: ")
-        nombre = input("Ingrese Nombre: ")
-        email = input("Ingrese Email: ")
-        dic_nuevo_alumno = {
-            'nombre': nombre,
-            'email': email
+
+        RUC = input("Ingrese RUC: ")
+        razon_social = input("Ingrese Razon Social: ")
+        direccion = input("Ingrese Direccion: ")
+        dic_nueva_empresa = {
+            'razon_social': razon_social,
+            'direccion': direccion
         }
-        dic_alumnos[dni] = dic_nuevo_alumno
-        print("Alumno registrado existosamente")
+        dic_empresas[RUC] = dic_nueva_empresa
+        print("Empresa registrada existosamente") 
+
     elif opcion == 2:
         print("=" * ANCHO)
-        print(" " * 10 + "MOSTRAR ALUMNO")
+        print(" " * 10 + "MOSTRAR EMPRESA")
         print("=" * ANCHO)
-        for dni,info in dic_alumnos.items():
-            print(f"DNI : {dni}")
-            print(f"Nombre : {info['nombre']}")
-            print(f"Email : {info['email']}")
+        for RUC,info in dic_empresas.items():
+            print(f"RUC : {RUC}")
+            print(f"Razon Social : {info['razon_social']}")
+            print(f"Direccion : {info['direccion']}")
             print('*' * ANCHO)
+
     elif opcion == 3:
         print("=" * ANCHO)
-        print(" " * 10 + "ACTUALIZAR  ALUMNO")
+        print(" " * 10 + "ACTUALIZAR  EMPRESA")
         print("=" * ANCHO)
-        dni = input("Ingrese DNI del alumno a actualizar : ")
-        if dni in dic_alumnos:
-            print(f"Alumno Encontrado : {dic_alumnos[dni]['nombre']}")
-            nuevo_nombre = input(f"NUEVO NOMBRE({dic_alumnos[dni]['nombre']}) : ")
-            nuevo_email = input(f"NUEVO EMAIL({dic_alumnos[dni]['email']}) : ")
-            if nuevo_nombre:
-                dic_alumnos[dni]['nombre'] = nuevo_nombre
-            if nuevo_email:
-                dic_alumnos[dni]['email'] = nuevo_email
-            print("ALUMNO ACTUALIZADO EXITOSAMENTE!!!")
+        RUC = input("Ingrese el RUC de la empresa a actualizar : ")
+        if RUC in dic_empresas:
+            print(f"Empresa Encontrada : {dic_empresas[RUC]['razon_social']}")
+            nueva_empresa = input(f"NUEVA RAZON SOCIAL({dic_empresas[RUC]['razon_social']}) : ")
+            nueva_direccion = input(f"NUEVA DIRECCION({dic_empresas[RUC]['direccion']}) : ")
+            if nueva_empresa:
+                dic_empresas[RUC]['razon_social'] = nueva_empresa
+            if nueva_direccion:
+                dic_empresas[RUC]['direccion'] = nueva_direccion
+            print("EMPRESA ACTUALIZADA EXITOSAMENTE!!!")
         else:
-            print('No se econtro el alumno para el DNI ingresado')
+            print('No se econtro la empresa para el RUC ingresado')
+
     elif opcion == 4:
         print("=" * ANCHO)
-        print(" " * 10 + "ELIMINAR ALUMNO")
+        print(" " * 10 + "ELIMINAR EMPRESA")
         print("=" * ANCHO)
-        dni = input("Ingrese DNI del alumno a actualizar : ")
-        if dni in dic_alumnos:
-            del dic_alumnos[dni]
-            print('ALUMNO ELIMINADO EXITOSAMENTE')
+        
+        RUC = input("Ingrese el RUC de la empresa a actualizar : ")
+        if RUC in dic_empresas:
+            del dic_empresas[RUC]
+            print('EMPRESA ELIMINADA EXITOSAMENTE')
         else:
-            print('No se econtro el alumno para el DNI ingresado')
+            print('No se econtro la empresa para el RUC ingresado')
+
     elif opcion == 5:
         print("=" * ANCHO)
         print(" " * 10 + "SALIENDO DEL PROGRAMA")
         print("=" * ANCHO)
-        sleep(1)
+        sleep(2)
         break
-    else:
-        print("OPCION NO VALIDA...")
     
-    input("Presione ENTER para continuar...")
+    else:
+        
+        print("OPCION NO VALIDA... REGRESANDO AL MENU")
+        sleep(2)
